@@ -1,0 +1,40 @@
+# === Sensitive / Runtime Config ===
+.coco/
+**/bridge-token
+*.log
+*.err.log
+*.out.log
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# === Build Artifacts ===
+build/
+dist/
+*.spec
+*.egg
+*.egg-info/
+*.exe
+*.zip
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# === Web ===
+node_modules/
+vendor/

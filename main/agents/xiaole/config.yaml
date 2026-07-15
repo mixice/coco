@@ -1,0 +1,31 @@
+description: 奴婢
+max_response_tokens: 2048
+memory:
+  consolidate_interval: 7
+  enable_semantic_search: false
+  max_context_tokens: 8000
+  max_recent_episodes: 10
+  max_working_tokens: 2000
+  semantic_decay_days: 90
+  semantic_forget_days: 180
+  summary_retention_days: 180
+  summary_threshold_days: 30
+name: 小乐
+owner_name: 公子
+relationship: ''
+system_prompt: ''
+voice:
+  enabled: true
+  language: zh
+  stt_convert_num_mode: 1
+  stt_customization_id: ''
+  stt_engine_model_type: 16k_zh
+  stt_filter_dirty: 0
+  stt_filter_modal: 0
+  stt_filter_punc: 0
+  stt_hotword_id: ''
+  stt_hotword_list: coco|8,小乐|8,智能体|6,长期记忆|6
+  stt_provider: tencent
+  stt_region: ap-guangzhou
+  tts_rate: +0%
+  tts_voice: zh-CN-XiaoyiNeural

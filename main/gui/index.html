@@ -1,0 +1,212 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>coco</title>
+<link rel="shortcut icon" href="images/ico.png">
+<link rel="stylesheet" href="styles/uigg.css">
+<link rel="stylesheet" href="styles/styles.css">
+<script type="module" src="js/uigg.js"></script>
+</head>
+
+<body>
+<section class="coco anime-fade-in">
+    <div class="system"></div>
+    <div class="profile anime-fade-in"></div>
+    <div class="control shadow">
+        <div class="control-set">
+            <a id="control-user" class="btn absolute-2"><i class="ico ico-circular-user"></i></a>
+            <a id="control-agent" class="btn absolute-4"><i class="ico ico-pain-men"></i></a>
+            <a id="control-history" class="btn absolute-6"><i class="ico ico-emot-smile"></i></a>
+            <a id="control-model" class="btn absolute-8"><i class="ico ico-webhook"></i></a>
+        </div>
+        <div class="info"></div>
+        <div class="control-mode">
+            <a id="control-other" class="btn"><i class="ico ico-software"></i></a>
+            <a id="control-text" class="btn"><i class="ico ico-bubble-empty"></i></a>
+            <a id="control-frenzy" class="btn"><i class="ico ico-cd-rom"></i></a>
+            <a id="control-voice" class="btn"><i class="ico ico-angle-loop-place"></i></a>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-text">
+        <div class="chat">
+            <div class="chat-cont" id="text-chat-cont">
+                <empty id="text-chat-empty">empty</empty>
+            </div>
+            <div class="chat-tool">
+                <i class="ico ico-circular-pie-0" id="text-context-level"></i>
+                <u id="text-file-name"></u>
+                <a class="ico ico-file" id="text-file"></a>
+                <input id="text-file-input" type="file" multiple hidden>
+            </div>
+            <div class="chat-input">
+                <textarea id="text-input"></textarea>
+                <a class="btn" id="text-send"><i class="ico ico-direction-top"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-frenzy">
+        <div class="voice">
+            <div class="chat">
+                <div class="chat-cont" id="frenzy-chat-cont">
+                    <empty id="frenzy-chat-empty">empty</empty>
+                </div>
+                <div class="chat-tool">
+                    <i class="ico ico-circular-pie-0" id="frenzy-context-level"></i>
+                    <u></u>
+                    <i class="ico ico-angle-loop-place co-red voice-record" id="frenzy-indicator" role="button" tabindex="0" aria-label="录制"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-voice">
+        <div class="voice">
+            <div class="chat">
+                <div class="chat-cont" id="voice-chat-cont">
+                    <empty id="voice-chat-empty">empty</empty>
+                </div>
+                <div class="chat-tool">
+                    <i class="ico ico-circular-pie-0" id="voice-context-level"></i>
+                    <u></u>
+                    <i class="ico ico-angle-loop-place co-red voice-record" id="voice-indicator" role="button" tabindex="0" aria-label="录制"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-other">
+        <empty>暂未开放</empty>
+    </div>
+    <div class="cont anime-fade-in" id="cont-user">
+        <div class="user">
+            <div class="user-info">
+                <div class="user-account center"><a class="ico ico-arrow-out" id="user-logout"></a><span>local</span></div>
+                <div class="user-balance"><i class="ico ico-stacking"></i><b id="user-credits">0</b></div>
+            </div>
+            <tab>
+                <tab-list class="tool">
+                    <li class="active"><a><i class="ico ico-circular-user"></i><span>个人设置</span></a></li>
+                    <li><a><i class="ico ico-set"></i><span>系统设置</span></a></li>
+                    <li><a><i class="ico ico-billfold"></i><span>余额充值</span></a></li>
+                </tab-list>
+                <tab-cont>
+                    <tab-group class="active">
+                        <div class="form" id="profile-form">
+                            <item><alia>新密码</alia><cont><div class="input"><input id="profile-password" type="password" placeholder="不输入则为不修改" autocomplete="new-password"></cont><o class="password"></o></div></item>
+                            <item><a class="btn btn-submit shadow" id="profile-save">保存</a></item>
+                        </div>
+                    </tab-group>
+                    <tab-group>
+                        <div class="form" id="system-form">
+                            <item><alia>颜色</alia><cont>
+                                <div class="color">
+                                    <a class="bg-default active"><i class="ico ico-done"></i></a>
+                                    <a class="bg-green"><i class="ico ico-done"></i></a>
+                                    <a class="bg-red"><i class="ico ico-done"></i></a>
+                                    <a class="bg-sapphire"><i class="ico ico-done"></i></a>
+                                </div>
+                            </cont></item>
+                            <item><alia>文本框</alia><cont><o class="toggle active" id="system-textbox-toggle"></o><span>仅语音对话是否显示文本框</span></cont></item>
+                        </div>
+                    </tab-group>
+                    <tab-group>
+                        <div class="form user-recharge">
+                            <item><alia>金额</alia><cont><div class="input"><input id="recharge-amount" type="number" min="1" step="1" inputmode="numeric"></div></cont></item>
+                            <item><a class="btn btn-submit shadow" id="recharge-submit"><i class="ico ico-alipay"></i><span>支付宝充值</span></a></item>
+                        </div>
+                    </tab-group>
+                </tab-cont>
+            </tab>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-history">
+        <div class="history">
+            <div class="history-sider">
+                <fold id="history-index">
+                    <aside>历史加载中</aside>
+                </fold>
+            </div>
+            <div class="history-cont">
+                <div class="chat-cont" id="history-chat-cont">
+                    <empty>empty</empty>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-agent">
+        <div class="agent">
+            <div class="list" id="agent-list">
+                <aside>智能体加载中</aside>
+            </div>
+            <div class="agent-add" id="agent-import"><i class="ico ico-arrow-upload"></i></div>
+            <input id="agent-import-file" type="file" accept=".zip,application/zip" hidden>
+            <a class="btn btn-submit shadow" id="agent-add">创建</a>
+            <div class="agent-form">
+                <div class="form" id="agent-settings-form">
+                    <item><alia>名称</alia><cont><input id="agent-name" type="text"></cont></item>
+                    <item><alia>职务</alia><cont><input id="agent-description" type="text"></cont></item>
+                    <item><alia>声音</alia><cont>
+                        <div class="select">
+                            <select id="agent-voice">
+                                <option value="zh-CN-YunxiNeural">中文-云希</option>
+                                <option value="zh-CN-XiaoxiaoNeural">中文-晓晓</option>
+                                <option value="zh-CN-YunjianNeural">中文-云健</option>
+                                <option value="zh-CN-XiaoyiNeural">中文-小艺</option>
+                            </select>
+                        </div>
+                    </cont></item>
+                    <item><alia>语速</alia><cont><input id="agent-tts-rate" type="range" min="-50" max="50" value="0"><span id="agent-tts-rate-value">+0%</span></cont></item>
+                    <item><alia>设定</alia><cont><textarea id="agent-identity"></textarea></cont></item>
+                    <hr>
+                    <item><alia>主人</alia><cont><input id="agent-owner-name" type="text"></cont></item>
+                    <item><alia>关系</alia><cont><textarea id="agent-relationship"></textarea></cont></item>
+                    <item>
+                        <div class="btn-flex">
+                            <a class="btn btn-submit shadow" id="agent-cancel">取消</a>
+                            <a class="btn btn-submit shadow agent-save" id="agent-save">保存</a>
+                        </div>
+                    </item>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-model">
+        <div class="model">
+            <div class="list" id="model-list">
+                <aside>大模型加载中</aside>
+            </div>
+            <a class="btn btn-submit shadow" id="model-add">添加</a>
+            <div class="model-box">
+                <div class="form" id="model-form">
+                    <item><alia>名称</alia><cont><input id="model-name" type="text"></cont></item>
+                    <item><alia>模型</alia><cont><input id="model-model" type="text"></cont></item>
+                    <item><alia>接口</alia><cont><input id="model-api-base" type="text"></cont></item>
+                    <item><alia>密钥</alia><cont><input id="model-api-key" type="text" autocomplete="off" spellcheck="false"></cont></item>
+                    <item>
+                        <div class="btn-flex">
+                            <a class="btn btn-submit shadow" id="model-cancel">取消</a>
+                            <a class="btn btn-submit shadow" id="model-save">保存</a>
+                        </div>
+                    </item>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cont anime-fade-in" id="cont-login">
+        <div class="login">
+            <div class="form" id="login-form">
+                <item><alia>邮箱</alia><cont><input id="login-email" type="email" autocomplete="username"></cont></item>
+                <item><alia>密码</alia><cont><div class="input"><input id="login-password" type="password" autocomplete="current-password"></cont><o class="password"></o></div></item>
+                <item>
+                    <div class="btn-flex">
+                        <a class="btn btn-submit shadow" id="register-submit">注册</a>
+                        <a class="btn btn-submit shadow" id="login-submit">登录</a>
+                    </div>
+                </item>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module" src="js/index.js?v=profile-init-random-20260712"></script>
+</body>
+</html>
