@@ -27,6 +27,9 @@ dist/
 *.exe
 *.zip
 
+# Web 目录下的 zip 需要上传
+!web/**/*.zip
+
 # === OS ===
 .DS_Store
 Thumbs.db
