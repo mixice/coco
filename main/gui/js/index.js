@@ -385,11 +385,11 @@ async function closeMode({ ask = true } = {}) {
 }
 
 async function confirmCloseFor(actionName) {
-    if (!state.mode) return true
     if (state.modeChanging) {
         Uigg.alert?.('当前任务正在处理中，请稍后关闭工作模式后再修改。')
         return false
     }
+    if (!state.mode) return true
 
     return Uigg.confirm(`${actionName}需要关闭当前${labelMode(state.mode)}模式，是否关闭并继续？`)
 }
@@ -445,7 +445,7 @@ panelNames.forEach(name => {
 ;['other', ...modeNames].forEach(name => {
     controlEl(name)?.addEventListener('click', e => {
         e.preventDefault()
-        requestMode(name)
+        requestMode(name).catch(error => showNotice(error.message || '模式切换失败'))
     })
 })
 

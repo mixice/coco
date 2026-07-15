@@ -5,6 +5,9 @@
 *.err.log
 *.out.log
 
+# === Images (PSD sources, too large) ===
+img/
+
 # === Python ===
 __pycache__/
 *.py[cod]
@@ -34,6 +37,7 @@ desktop.ini
 .vscode/
 *.swp
 *.swo
+.workbuddy/
 
 # === Web ===
 node_modules/
